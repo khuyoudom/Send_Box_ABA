@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Shoes",
+      "image": "assets/images/products/shoes1.png",
+      "description": "Premium athletic and casual footwear",
+      "created_at": "2026-05-20T11:00:00.000Z",
+      "updated_at": "2026-05-20T11:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Phones",
+      "image": "assets/images/products/phone1.png",
+      "description": "Latest smartphones and tablets",
+      "created_at": "2026-05-20T11:00:00.000Z",
+      "updated_at": "2026-05-20T11:00:00.000Z"
+    }
+  ]
+}

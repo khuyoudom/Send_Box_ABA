@@ -11,6 +11,7 @@ abstract class Routes {
   static const WISHLIST = _Paths.WISHLIST;
   static const PROFILE = _Paths.PROFILE;
   static const AUTHENTICATION = _Paths.AUTHENTICATION;
+  static const ABA_PAYMENT = _Paths.ABA_PAYMENT;
 }
 
 abstract class _Paths {
@@ -23,4 +24,5 @@ abstract class _Paths {
   static const WISHLIST = '/wishlist';
   static const PROFILE = '/profile';
   static const AUTHENTICATION = '/authentication';
+  static const ABA_PAYMENT = '/aba-payment';
 }

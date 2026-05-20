@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:dio/dio.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:ex_store/app/data/models/brand.res.model.dart';
@@ -67,150 +69,137 @@ class APIService extends GetxService {
     String confirmPassword,
   ) async {
     try {
-      final response = await _dio.post(
-        '/register',
-        data: {
-          'username': username,
-          'email': email,
-          'password': password,
-          'password_confirmation': confirmPassword,
-        },
+      final mockUser = User(
+        id: 1,
+        username: username.isNotEmpty ? username : "DemoUser",
+        fullname: username.isNotEmpty ? username : "Demo Customer",
+        email: email.isNotEmpty ? email : "test@example.com",
+        picture: "assets/images/user.jpg",
+        phoneNumber: "+1234567890",
+        sex: "Male",
+        dob: "1995-01-01",
+        createdAt: DateTime.now().toIso8601String(),
+        updatedAt: DateTime.now().toIso8601String(),
       );
 
-      if (response.statusCode == 201) {
-        final user = User.fromJson(response.data);
-
-        // Save token
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('token', response.data['access_token']);
-
-        return user;
-      }
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('token', 'mock_token_12345');
+      return mockUser;
+    } catch (e) {
+      print("Register error: $e");
       return null;
-    } on DioException catch (e) {
-      throw _handleError(e);
     }
   }
 
   // Logout Account
   Future<bool> logout() async {
     try {
-      final response = await _dio.post('/logout');
-
-      if (response.statusCode == 200) {
-        // Clear token
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.remove('token');
-
-        return true;
-      }
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('token');
+      return true;
+    } catch (e) {
       return false;
-    } on DioException catch (e) {
-      throw _handleError(e);
     }
   }
 
   // Login Account
   Future<User?> login(String email, String password) async {
     try {
-      final response = await _dio.post(
-        '/login',
-        data: {'email': email, 'password': password},
+      // Load from static JSON file
+      final String responseStr = await rootBundle.loadString('assets/json/profile.json');
+      final Map<String, dynamic> data = json.decode(responseStr);
+      final user = User.fromJson(data);
+
+      // Save token
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('token', 'mock_token_12345');
+
+      return user;
+    } catch (e) {
+      print("Error loading static login profile: $e");
+      // Fallback
+      final mockUser = User(
+        id: 1,
+        username: "TestUser",
+        fullname: "Demo Customer",
+        email: email.isNotEmpty ? email : "test@example.com",
+        picture: "assets/images/user.jpg",
+        phoneNumber: "+1234567890",
+        sex: "Male",
+        dob: "1995-01-01",
+        createdAt: DateTime.now().toIso8601String(),
+        updatedAt: DateTime.now().toIso8601String(),
       );
 
-      if (response.statusCode == 200) {
-        print(response.data);
-        final user = User.fromJson(response.data);
-
-        // Save token
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('token', response.data['access_token']);
-
-        return user;
-      }
-      return null;
-    } on DioException catch (e) {
-      throw _handleError(e);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('token', 'mock_token_12345');
+      return mockUser;
     }
   }
 
   // ----------------- Category ---------------------
   Future<List<ModelResCategory.Category>> getCategories() async {
     try {
-      final response = await _dio.get('/categories');
-
-      if (response.statusCode == 200) {
-        final categoryResponse = ModelResCategory.CategoryResModel.fromJson(
-          response.data,
-        );
-        return categoryResponse.data ?? []; // Added null safety fallback
-      } else {
-        throw Exception('Failed to load categories: ${response.statusCode}');
-      }
-    } on DioException catch (e) {
-      throw Exception('Dio error: ${e.message}');
+      // Load from static JSON file
+      final String responseStr = await rootBundle.loadString('assets/json/categories.json');
+      final Map<String, dynamic> data = json.decode(responseStr);
+      final categoryResponse = ModelResCategory.CategoryResModel.fromJson(data);
+      return categoryResponse.data;
     } catch (e) {
-      throw Exception(
-        'Unexpected error: $e',
-      ); // Added catch-all exception handler
+      print("Error loading static categories: $e");
+      return [];
     }
   }
 
   // ------- Poster ------------
-
   Future<List<ModelResPoster.Poster>> getPosters() async {
     try {
-      final response = await _dio.get('/posters');
-
-      if (response.statusCode == 200) {
-        final posterResModel = PosterModel.PosterResModel.fromJson(
-          response.data,
-        );
-        return posterResModel.data ?? []; // Added null safety fallback
-      } else {
-        throw Exception('Failed to load posters: ${response.statusCode}');
-      }
-    } on DioException catch (e) {
-      throw Exception('Network error: ${e.message}');
+      // Load from static JSON file
+      final String responseStr = await rootBundle.loadString('assets/json/posters.json');
+      final Map<String, dynamic> data = json.decode(responseStr);
+      final posterResModel = PosterModel.PosterResModel.fromJson(data);
+      return posterResModel.data;
     } catch (e) {
-      throw Exception('Failed to parse posters data');
+      print("Error loading static posters: $e");
+      return [];
     }
   }
 
   //  ---------- Products --------------
   Future<List<ModelResProduct.Product>> getProducts() async {
     try {
-      final response = await _dio.get('/products');
-      if (response.statusCode == 200) {
-        final productResModel = ModelResProduct.ProductResModel.fromJson(
-          response.data,
-        );
-        if (productResModel.success ?? false) {
-          return productResModel.data ?? [];
-        } else {
-          throw Exception('API request was not successful');
-        }
-      } else {
-        throw Exception('Failed to load products: ${response.statusCode}');
-      }
-    } on DioException catch (e) {
-      throw Exception('Dio error: ${e.message}');
+      // Load from static JSON file
+      final String responseStr = await rootBundle.loadString('assets/json/products.json');
+      final Map<String, dynamic> data = json.decode(responseStr);
+      final productResModel = ModelResProduct.ProductResModel.fromJson(data);
+      return productResModel.data ?? [];
     } catch (e) {
-      throw Exception('Unexpected error: $e');
+      print("Error loading static products: $e");
+      return [];
     }
   }
 
   // Get current user profile
   Future<User?> getUserProfile() async {
     try {
-      final response = await _dio.get('/profile');
-
-      if (response.statusCode == 200) {
-        return User.fromJson(response.data);
-      }
-      return null;
-    } on dio.DioException catch (e) {
-      throw _handleError(e);
+      // Load from static JSON file
+      final String responseStr = await rootBundle.loadString('assets/json/profile.json');
+      final Map<String, dynamic> data = json.decode(responseStr);
+      return User.fromJson(data);
+    } catch (e) {
+      print("Error loading static profile: $e");
+      return User(
+        id: 1,
+        username: "TestUser",
+        fullname: "Demo Customer",
+        email: "test@example.com",
+        picture: "assets/images/user.jpg",
+        phoneNumber: "+1234567890",
+        sex: "Male",
+        dob: "1995-01-01",
+        createdAt: DateTime.now().toIso8601String(),
+        updatedAt: DateTime.now().toIso8601String(),
+      );
     }
   }
 

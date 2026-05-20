@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "title": "New Season Banners",
+      "is_active": 1,
+      "image": "assets/images/banner1.png",
+      "button_text": "Buy Now",
+      "target_product_id": 1,
+      "created_at": "2026-05-20T11:00:00.000Z",
+      "updated_at": "2026-05-20T11:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Smart Sale",
+      "is_active": 1,
+      "image": "assets/images/banner2.jpg",
+      "button_text": "Shop Sale",
+      "target_product_id": 2,
+      "created_at": "2026-05-20T11:00:00.000Z",
+      "updated_at": "2026-05-20T11:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Winter Collection",
+      "is_active": 1,
+      "image": "assets/images/banner3.jpg",
+      "button_text": "Buy Premium",
+      "target_product_id": 3,
+      "created_at": "2026-05-20T11:00:00.000Z",
+      "updated_at": "2026-05-20T11:00:00.000Z"
+    }
+  ]
+}

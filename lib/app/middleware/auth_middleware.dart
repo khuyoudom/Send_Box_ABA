@@ -21,8 +21,16 @@ class AuthMiddleware extends GetMiddleware {
     // }
     //
     // return null;
-    return authController.isLoggedIn
-        ? null
-        : const RouteSettings(name: '${Routes.AUTHENTICATION}${Routes.LOGIN}');
+    // If not logged in and not already going to the auth route, redirect to login
+    if (!authController.isLoggedIn && route != null && !route.startsWith(Routes.AUTHENTICATION)) {
+      return const RouteSettings(name: '${Routes.AUTHENTICATION}${Routes.LOGIN}');
+    }
+    
+    // If logged in and trying to access auth route, redirect to home/navigation
+    if (authController.isLoggedIn && route != null && route.startsWith(Routes.AUTHENTICATION)) {
+      return const RouteSettings(name: Routes.NAVIGATION);
+    }
+    
+    return null;
   }
 }

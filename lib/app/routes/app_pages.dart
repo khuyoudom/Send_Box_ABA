@@ -15,6 +15,8 @@ import '../modules/store/bindings/store_binding.dart';
 import '../modules/store/views/store_view.dart';
 import '../modules/wishlist/bindings/wishlist_binding.dart';
 import '../modules/wishlist/views/wishlist_view.dart';
+import '../modules/aba_payment/bindings/aba_payment_binding.dart';
+import '../modules/aba_payment/views/aba_payment_view.dart';
 
 part 'app_routes.dart';
 
@@ -62,6 +64,11 @@ class AppPages {
       page: () => const ProfileView(),
       binding: ProfileBinding(),
       middlewares: [AuthMiddleware()],
+    ),
+    GetPage(
+      name: _Paths.ABA_PAYMENT,
+      page: () => const AbaPaymentView(),
+      binding: AbaPaymentBinding(),
     ),
   ];
 }

@@ -38,7 +38,9 @@ class ExVerticaImageText extends StatelessWidget {
               ),
               child: Center(
                 child: Image(
-                  image: NetworkImage(image),
+                  image: image.startsWith('assets/')
+                      ? AssetImage(image) as ImageProvider
+                      : NetworkImage(image),
                   fit: BoxFit.cover,
                   color: dark ? ExColors.light : ExColors.dark,
                 ),
